@@ -1,0 +1,23 @@
+- name: install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: delete default nginx configuration
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: restart nginx
+
+- name: copy nginx load balancer configuration
+  ansible.builtin.template:
+    src: loadbalancer.conf.j2
+    dest: /etc/nginx/conf.d/loadbalancer.conf
+  notify: restart nginx
+
+- name: start and enable nginx service
+  ansible.builtin.systemd_service:
+    name: nginx
+    state: started
+    enabled: true

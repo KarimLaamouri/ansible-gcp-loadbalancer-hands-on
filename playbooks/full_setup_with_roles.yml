@@ -1,0 +1,5 @@
+- name: Deploy the applications
+  ansible.builtin.import_playbook: app_role.yml
+
+- name: Deploy the load balancer
+  ansible.builtin.import_playbook: nginx_role.yml

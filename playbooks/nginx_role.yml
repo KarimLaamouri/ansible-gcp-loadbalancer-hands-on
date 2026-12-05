@@ -1,0 +1,5 @@
+- name: Deploy Nginx server
+  hosts: http_server
+  become: true
+  roles:
+    - nginx

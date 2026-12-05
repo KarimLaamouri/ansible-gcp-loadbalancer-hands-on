@@ -1,0 +1,7 @@
+nginx_apps:
+  - name: app
+    port: 8080
+    path: /
+  - name: app2
+    port: 8081
+    path: /app2/

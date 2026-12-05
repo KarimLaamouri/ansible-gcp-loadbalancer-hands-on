@@ -1,0 +1,18 @@
+{% for app in nginx_apps %}
+    upstream {{ app.name }} {
+        {% for host in groups['app_server'] %}
+            server {{ hostvars[host]['ansible_host'] }}:{{ app.port }};
+        {% endfor %}
+    }
+{% endfor %}
+
+server {
+    listen 80;
+
+    {% for app in nginx_apps %}
+        location {{ app.path }} {
+            proxy_pass http://{{ app.name }};
+        }
+    {% endfor %}
+}
+

@@ -1,0 +1,7 @@
+- name: Create a directory
+  hosts: all
+  tasks:
+    - name: Create a folder in tmp folder
+      ansible.builtin.command:
+        cmd: mkdir /tmp/test
+        creates: /tmp/test

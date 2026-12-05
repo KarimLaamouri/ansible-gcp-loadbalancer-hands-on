@@ -22,7 +22,7 @@ var page = template.Must(template.New("page").Parse(`<!doctype html>
 </head>
 <body>
   <h1>{{.Message}}</h1>
-  <p>Served by <strong>{{.Hostname}}</strong> on port <strong>{{.Port}}</strong></p>
+  <p>Powered by <strong>{{.Hostname}}</strong> on port <strong>{{.Port}}</strong></p>
 </body>
 </html>
 `))

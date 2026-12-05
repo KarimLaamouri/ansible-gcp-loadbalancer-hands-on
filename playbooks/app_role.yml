@@ -1,0 +1,16 @@
+- name: Deploy Go application
+  hosts: app_server
+  become: true
+  roles:
+    - app
+
+- name: Deploy Go application
+  hosts: app_server
+  become: true
+  vars:
+    app_name: "app2"
+    app_port: 8081
+    app_message: "Hello from Ansible 2"
+    app_color: "orange"
+  roles:
+    - app

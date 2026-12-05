@@ -1,0 +1,13 @@
+[Unit]
+Description=Lab web application
+After=network.target
+
+[Service]
+ExecStart=/opt/app/app
+Environment="APP_PORT={{ app_port }}"
+Environment="APP_MESSAGE={{ app_message }}"
+Environment="APP_COLOR={{ app_color }}"
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

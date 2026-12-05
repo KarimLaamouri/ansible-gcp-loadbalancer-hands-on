@@ -1,0 +1,42 @@
+- name: deploy go application on both vms
+  hosts: app_server
+  vars:
+    app_port: 8080
+    app_message: "Hello from Ansible"
+    app_color: "green"
+  become: true
+  tasks:
+    - name: install go compiler
+      ansible.builtin.apt:
+        name: golang-go
+        update_cache: true
+
+    - name: copy the go application code to vms
+      ansible.builtin.copy:
+        src: ../app/
+        dest: /opt/app/src/
+      notify: restart app
+
+    - name: compile the go application
+      ansible.builtin.command:
+        cmd: go build -o /opt/app/app
+        chdir: /opt/app/src/
+
+    - name: create a systemd service file for the go application
+      ansible.builtin.template:
+        src: app.service.j2
+        dest: /etc/systemd/system/app.service
+      notify: restart app
+
+    - name: start and enable the go application service
+      ansible.builtin.systemd_service:
+        name: app
+        state: started
+        enabled: true
+
+  handlers:
+    - name: restart app
+      ansible.builtin.systemd_service:
+        name: app
+        state: restarted
+        daemon_reload: true
